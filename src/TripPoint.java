@@ -54,7 +54,9 @@ public class TripPoint {
     }
 
     public static double totalTime() {
-        
+        int startTime = trip.get(0).getTime();
+        int endTime = trip.get(trip.size() - 1).getTime();
+        return (endTime - startTime) / 60.0; // Convert minutes to hours
     }
 
     public static void readFile(String filename) {
