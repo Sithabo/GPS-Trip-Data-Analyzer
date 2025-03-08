@@ -50,7 +50,11 @@ public class TripPoint {
     }
 
     public static double totalDistance() {
-        
+        double totalDistance = 0.0;
+        for (int i = 0; i < trip.size() - 1; i++) {
+            totalDistance += haversineDistance(trip.get(i), trip.get(i + 1));
+        }
+        return totalDistance;
     }
 
     public static double totalTime() {
