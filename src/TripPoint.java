@@ -32,6 +32,7 @@ public class TripPoint {
     }
 
     public static void readFile(String filename) {
+        trip.clear(); // Clear the trip list before reading the file
         try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
             String line;
             boolean isFirstLine = true;
