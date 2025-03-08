@@ -31,6 +31,32 @@ public class TripPoint {
         return new ArrayList<>(trip);
     }
 
+    public static double haversineDistance(TripPoint a, TripPoint b) {
+        final int R = 6371; // Radius of the Earth in kilometers
+        double latDistance = Math.toRadians(b.getLat() - a.getLat());
+        double lonDistance = Math.toRadians(b.getLon() - a.getLon());
+        double lat1 = Math.toRadians(a.getLat());
+        double lat2 = Math.toRadians(b.getLat());
+
+        double aVal = Math.sin(latDistance / 2) * Math.sin(latDistance / 2)
+                + Math.sin(lonDistance / 2) * Math.sin(lonDistance / 2) * Math.cos(lat1) * Math.cos(lat2);
+        double c = 2 * Math.atan2(Math.sqrt(aVal), Math.sqrt(1 - aVal));
+
+        return R * c; // Distance in kilometers
+    }
+
+    public static double avgSpeed(TripPoint a, TripPoint b) {
+        
+    }
+
+    public static double totalDistance() {
+        
+    }
+
+    public static double totalTime() {
+        
+    }
+
     public static void readFile(String filename) {
         trip.clear(); // Clear the trip list before reading the file
         try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
