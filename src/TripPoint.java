@@ -46,7 +46,9 @@ public class TripPoint {
     }
 
     public static double avgSpeed(TripPoint a, TripPoint b) {
-        
+        double distance = haversineDistance(a, b);
+        double timeDifference = Math.abs(b.getTime() - a.getTime()) / 60.0; // Convert minutes to hours
+        return distance / timeDifference; // Speed in km/h
     }
 
     public static double totalDistance() {
