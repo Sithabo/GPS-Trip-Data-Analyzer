@@ -67,6 +67,12 @@ public class TripPoint {
         }
     }
 
+    public static void printTrip() {
+        for (TripPoint point : trip) {
+            System.out.println(point.getLat() + ", " + point.getLon() + ", " + point.getTime());
+        }
+    }
+
     public static void main(String[] args) {
         readFile("triplog.csv");
         ArrayList<TripPoint> trip = getTrip();
